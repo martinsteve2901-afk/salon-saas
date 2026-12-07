@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: salon-app
+    runtime: node
+    plan: free
+    buildCommand: cd client && npm install --include=dev && npm run build && cd ../server && npm install
+    startCommand: cd server && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: SUPER_EMAIL
+        sync: false
+      - key: SUPER_PASS
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true

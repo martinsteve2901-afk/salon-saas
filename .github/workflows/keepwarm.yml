@@ -1,0 +1,12 @@
+# Backup pinger. Runs every 10 min, 8:30am-9:50pm IST (cron is in UTC).
+# Set repo variable APP_URL (Settings > Secrets and variables > Actions > Variables), e.g. https://salon-app.onrender.com
+name: keep-warm
+on:
+  schedule:
+    - cron: '*/10 3-16 * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --max-time 90 "${{ vars.APP_URL }}/api/health"
